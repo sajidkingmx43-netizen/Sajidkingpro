@@ -1,0 +1,808 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public profile information for a brothers community member (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 450000
+        },
+        "coverURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 450000
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "privacyMode": {
+          "type": "string",
+          "enum": ["public", "friends"]
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "language": {
+          "type": "string",
+          "enum": ["bn", "en"]
+        },
+        "isOnline": {
+          "type": "boolean"
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "bio", "photoURL", "coverURL", "isPublic", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII record isolated in a subcollection readable only by the account owner.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "pushNotificationsEnabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "SavedPost": {
+      "title": "SavedPost",
+      "description": "Owner-only bookmarked post or reel reference.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["postId", "savedAt"]
+    },
+    "FcmToken": {
+      "title": "FcmToken",
+      "description": "FCM push notification device token registered for a user.",
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 512
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["web", "android"]
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "userAgent": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["token", "platform", "enabled", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "A social news feed post or Reel with text, photo, or hosted video.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "authorPhoto": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 450000
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "hashtags": {
+          "type": "array",
+          "description": "Normalized hashtags extracted from the post caption."
+        },
+        "imageURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500000
+        },
+        "videoURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2048
+        },
+        "videoThumbURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 150000
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["text", "image", "video"]
+        },
+        "backgroundStyle": {
+          "type": "string",
+          "enum": ["none", "navy-royal", "ocean-ice", "sunset-glow", "emerald-teal", "crimson-rose", "royal-gold"]
+        },
+        "isReel": {
+          "type": "boolean"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "likesCount": {
+          "type": "number"
+        },
+        "reactions": {
+          "type": "object",
+          "description": "Per-user reaction type map (like, love, haha, wow, sad, angry)."
+        },
+        "commentsCount": {
+          "type": "number"
+        },
+        "sharesCount": {
+          "type": "number"
+        },
+        "viewsCount": {
+          "type": "number"
+        },
+        "lastCommentId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["authorId", "authorName", "authorPhoto", "text", "imageURL", "visibility", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Like document keyed by the liking user's UID under a post.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment or reply document under a post.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "authorPhoto": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 450000
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "parentCommentId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "replyToName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["postId", "authorId", "authorName", "authorPhoto", "text", "createdAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Friend request or accepted friendship between two users.",
+      "type": "object",
+      "properties": {
+        "users": {
+          "type": "array",
+          "description": "Sorted pair of the two user UIDs."
+        },
+        "requesterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "receiverId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["users", "requesterId", "receiverId", "status", "createdAt", "updatedAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "One-way creator follow relationship keyed by followerId_followingId.",
+      "type": "object",
+      "properties": {
+        "followerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "followingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["followerId", "followingId", "isPublic", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Community safety report submitted by an authenticated user for admin review.",
+      "type": "object",
+      "properties": {
+        "reporterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "reporterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["post", "video", "user"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "targetAuthorId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "details": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved", "dismissed"]
+        },
+        "reviewedBy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["reporterId", "reporterName", "targetType", "targetId", "reason", "status", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized moderator account record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Activity notification for likes, comments, friend events, and follows.",
+      "type": "object",
+      "properties": {
+        "recipientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "actorPhoto": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 450000
+        },
+        "type": {
+          "type": "string",
+          "enum": ["like", "comment", "friend_request", "friend_accept", "follow", "story_reaction", "story_view"]
+        },
+        "postId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["recipientId", "actorId", "actorName", "actorPhoto", "type", "postId", "message", "read", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "One-to-one or group Messenger conversation thread with pin, mute, archive, block, and typing state.",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "type": {
+          "type": "string",
+          "enum": ["direct", "group"]
+        },
+        "participants": {
+          "type": "array",
+          "description": "Participant UIDs (sorted pair for 1-on-1 direct chat, 2-30 members for group chat)."
+        },
+        "groupName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "groupPhoto": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 450000
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "adminIds": {
+          "type": "array",
+          "description": "UIDs of group admins."
+        },
+        "lastMessage": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "lastMessageTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "unreadCounts": {
+          "type": "object",
+          "description": "Unread message count per participant UID."
+        },
+        "pinnedMessageId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "pinnedMessagePreview": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "pinnedBy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "mutedBy": {
+          "type": "object",
+          "description": "Per-user mute flags."
+        },
+        "archivedBy": {
+          "type": "object",
+          "description": "Per-user archive flags."
+        },
+        "blockedBy": {
+          "type": "object",
+          "description": "Per-user block flags for 1-on-1 chats."
+        },
+        "typingBy": {
+          "type": "object",
+          "description": "Per-user last typing timestamp in epoch ms."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["conversationId", "participants", "lastMessage", "lastMessageSenderId", "lastMessageTime", "unreadCounts", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Private chat message supporting text, image, video, voice note, document, reply, forward, reactions, edit, delivery/read receipts, and delete states.",
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "participants": {
+          "type": "array",
+          "description": "Participant UIDs matching the parent conversation."
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "imageURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500000
+        },
+        "videoURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2048
+        },
+        "videoThumbURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 150000
+        },
+        "audioURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2048
+        },
+        "audioDuration": {
+          "type": "number"
+        },
+        "fileURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2048
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "fileSize": {
+          "type": "number"
+        },
+        "fileMime": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["text", "image", "video", "audio", "document"]
+        },
+        "replyTo": {
+          "type": "object",
+          "description": "Quoted message snapshot when replying."
+        },
+        "forwardedFrom": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "reactions": {
+          "type": "object",
+          "description": "Map of participant UID to emoji reaction."
+        },
+        "deliveredTo": {
+          "type": "object",
+          "description": "Map of participant UID to delivery boolean."
+        },
+        "readBy": {
+          "type": "object",
+          "description": "Map of participant UID to seen boolean."
+        },
+        "isEdited": {
+          "type": "boolean"
+        },
+        "editedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "deletedFor": {
+          "type": "object",
+          "description": "Map of participant UID to deleted-for-me flag."
+        },
+        "deletedForEveryone": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "isRead": {
+          "type": "boolean"
+        }
+      },
+      "required": ["messageId", "conversationId", "participants", "senderId", "text", "imageURL", "createdAt", "isRead"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Persistent 24-hour user story supporting image, video, or styled text with reactions and view count.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorPhoto": { "type": "string", "minLength": 0, "maxLength": 450000 },
+        "mediaType": { "type": "string", "enum": ["image", "video", "text"] },
+        "mediaURL": { "type": "string", "minLength": 0, "maxLength": 500000 },
+        "videoThumbURL": { "type": "string", "minLength": 0, "maxLength": 150000 },
+        "caption": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "backgroundStyle": { "type": "string", "enum": ["none", "navy-royal", "ocean-ice", "sunset-glow", "emerald-teal", "crimson-rose", "royal-gold"] },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "reactions": { "type": "object", "description": "Per-user emoji reaction map keyed by UID." },
+        "viewsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorPhoto", "mediaType", "mediaURL", "caption", "visibility", "viewsCount", "createdAt", "expiresAt"]
+    },
+    "StoryView": {
+      "title": "StoryView",
+      "description": "Per-user story viewer record stored under a story.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "photoURL": { "type": "string", "minLength": 0, "maxLength": 450000 },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "storyId", "displayName", "photoURL", "viewedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public user profile records without PII."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only private user PII (email) and notification preferences."
+    },
+    "/users/{userId}/savedPosts/{postId}": {
+      "schema": { "$ref": "#/entities/SavedPost" },
+      "description": "Owner-only bookmarked posts and reels."
+    },
+    "/users/{userId}/fcmTokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/FcmToken" },
+      "description": "Owner-only FCM device push registration tokens supporting multiple devices."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "News feed posts and Reels created by community members."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Per-user like markers for a post."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments and replies attached to a post."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Persistent 24-hour user stories."
+    },
+    "/stories/{storyId}/views/{userId}": {
+      "schema": { "$ref": "#/entities/StoryView" },
+      "description": "Per-viewer receipt subcollection under a story, listable only by the story author."
+    },
+    "/friendships/{pairId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Friend requests and accepted friendships keyed by sorted UID pair."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/Follow" },
+      "description": "Creator follow edges keyed by followerId_followingId."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Safety reports readable and reviewable by authorized admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin roles."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Notifications scoped strictly to recipientId."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "One-to-one and group Messenger threads strictly readable only by participants."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Private 1-on-1 and group chat messages strictly readable only by conversation participants."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BROTHERS</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var host = (l.hostname || '').toLowerCase();
+        var segments = l.pathname.split('/').filter(Boolean);
+        // Preserve repository base segment on GitHub Pages (e.g. /Sajid/)
+        var isGitHubPages = host.endsWith('.github.io') || segments[0] === 'Sajid';
+        var baseSegments = isGitHubPages && segments.length > 0 ? [segments[0]] : [];
+        var routeSegments = segments.slice(baseSegments.length);
+        var basePath = baseSegments.length ? '/' + baseSegments.join('/') + '/' : '/';
+        var routePath = routeSegments.join('/');
+
+        var params = new URLSearchParams(l.search);
+        if (routePath) {
+          params.set('__gh_route', routePath);
+        }
+        var search = params.toString();
+        var target = l.origin + basePath + (search ? '?' + search : '') + l.hash;
+        l.replace(target);
+      })();
+    </script>
+  </head>
+  <body style="font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#F4F8FF;color:#101D35;">
+    <noscript>
+      <p>BROTHERS requires JavaScript. <a href="./">Open BROTHERS</a></p>
+    </noscript>
+  </body>
+</html>
